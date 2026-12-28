@@ -1,0 +1,44 @@
+40 Births 6.9-48.6; Infant deaths 1.9-243.0; Aged 65+ 1.6-13.2%
+    1960: Cambodia, East Timor, Indonesia, Laos, Malaysia, Myanmar, Philippines, Singapore, Thailand, Vietnam
+    1980: Cambodia, East Timor, Indonesia, Laos, Malaysia, Myanmar, Philippines, Singapore, Thailand, Vietnam
+    2000: Cambodia, East Timor, Indonesia, Laos, Malaysia, Myanmar, Philippines, Singapore, Thailand, Vietnam
+    2019: Cambodia, East Timor, Indonesia, Laos, Malaysia, Myanmar, Philippines, Singapore, Thailand, Vietnam
+28 Births 6.9-39.4; Infant deaths 1.9-202.1; Aged 65+ 2.2-13.2%
+    1980: East Timor, Indonesia, Malaysia, Myanmar, Philippines, Singapore, Thailand, Vietnam
+    2000: Cambodia, East Timor, Indonesia, Laos, Malaysia, Myanmar, Philippines, Singapore, Thailand, Vietnam
+    2019: Cambodia, East Timor, Indonesia, Laos, Malaysia, Myanmar, Philippines, Singapore, Thailand, Vietnam
+17 Births 6.9-25.6; Infant deaths 1.9-65.9; Aged 65+ 4.1-13.2%
+    1980: Singapore
+    2000: Indonesia, Malaysia, Myanmar, Singapore, Thailand, Vietnam
+    2019: Cambodia, East Timor, Indonesia, Laos, Malaysia, Myanmar, Philippines, Singapore, Thailand, Vietnam
+12 Births 41.3-48.6; Infant deaths 36.6-243.0; Aged 65+ 1.6-4.9%
+    1960: Cambodia, East Timor, Indonesia, Laos, Malaysia, Myanmar, Philippines, Singapore, Thailand, Vietnam
+    1980: Cambodia, Laos
+12 Births 13.4-25.6; Infant deaths 3.0-65.9; Aged 65+ 4.1-6.3%
+    1980: Singapore
+    2000: Indonesia, Malaysia, Myanmar, Singapore, Thailand, Vietnam
+    2019: Cambodia, East Timor, Laos, Myanmar, Philippines
+11 Births 26.7-39.4; Infant deaths 24.9-202.1; Aged 65+ 2.2-5.5%
+    1980: East Timor, Indonesia, Malaysia, Myanmar, Philippines, Thailand, Vietnam
+    2000: Cambodia, East Timor, Laos, Philippines
+8 Births 41.3-46.6; Infant deaths 36.6-243.0; Aged 65+ 1.6-2.9%
+    1960: Cambodia, East Timor, Indonesia, Laos, Malaysia, Philippines, Singapore, Thailand
+8 Births 26.7-39.4; Infant deaths 24.9-80.4; Aged 65+ 3.1-5.5%
+    1980: Malaysia, Philippines, Thailand, Vietnam
+    2000: Cambodia, East Timor, Laos, Philippines
+8 Births 17.7-25.6; Infant deaths 22.4-65.9; Aged 65+ 4.2-6.3%
+    2000: Indonesia, Myanmar, Vietnam
+    2019: Cambodia, East Timor, Laos, Myanmar, Philippines
+6 Births 17.7-25.6; Infant deaths 22.4-36.7; Aged 65+ 4.2-6.3%
+    2000: Vietnam
+    2019: Cambodia, East Timor, Laos, Myanmar, Philippines
+5 Births 26.7-37.2; Infant deaths 24.9-58.9; Aged 65+ 3.3-5.5%
+    1980: Malaysia, Philippines, Thailand, Vietnam
+    2000: Philippines
+5 Births 6.9-16.9; Infant deaths 1.9-19.8; Aged 65+ 6.6-13.2%
+    2019: Indonesia, Malaysia, Singapore, Thailand, Vietnam
+Stages: [12, 11, 12, 5] country-years not in a stage: 0
+Always at or below 25.6 births from: {'Singapore': 1968, 'Thailand': 1982, 'Indonesia': 1990, 'Vietnam': 1993, 'Myanmar': 1994, 'Malaysia': 1998, 'Cambodia': 2004, 'Philippines': 2010, 'Laos': 2013, 'East Timor': 2019}
+First year at or below: {'Cambodia': 1977, 'East Timor': 2019, 'Indonesia': 1990, 'Laos': 2013, 'Malaysia': 1998, 'Myanmar': 1994, 'Philippines': 2010, 'Singapore': 1968, 'Thailand': 1982, 'Vietnam': 1993}
+Same with the lowest value of stage 2 (26.7): {'Cambodia': 2002, 'East Timor': 2017, 'Indonesia': 1989, 'Laos': 2011, 'Malaysia': 1996, 'Myanmar': 1992, 'Philippines': 2007, 'Singapore': 1967, 'Thailand': 1981, 'Vietnam': 1993}
+Cambodia: {1970: 41.3, 1971: 41.2, 1972: 41.8, 1973: 39.3, 1974: 34.7, 1975: 31.2, 1976: 27.7, 1977: 23.1, 1978: 28.6, 1979: 37.6, 1980: 48.6, 1981: 48.9, 1982: 50.3, 1983: 50.8, 1984: 51.4, 1985: 50.6}

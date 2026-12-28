@@ -1,0 +1,125 @@
+== Task 1: size and speed of change ==
+Year                             1950  1985  2021  fall  fall %  per 10 years, 1950-1985  per 10 years, 1985-2021
+Region                                                                                                           
+Africa                           48.1  44.4  32.6  15.6    32.3                      1.1                      3.3
+Asia                             41.7  28.9  14.3  27.4    65.6                      3.6                      4.1
+Europe                           22.2  14.1   9.2  13.0    58.4                      2.3                      1.3
+Latin America and the Caribbean  43.6  29.9  14.8  28.8    66.1                      3.9                      4.2
+Northern America                 23.1  15.7  10.9  12.2    52.8                      2.1                      1.3
+Oceania                          27.6  20.2  15.6  12.0    43.6                      2.1                      1.3
+1950 gap highest-lowest 25.9, ratio 2.2, gap without Africa 21.4
+1985 gap highest-lowest 30.3, ratio 3.2, gap without Africa 15.8
+2021 gap highest-lowest 23.3, ratio 3.5, gap without Africa 6.3
+Years when Europe is not the lowest: [1972, 1973, 1974, 1975, 1976]
+1957 Asia 42.1, China 42.9, Asia without China 41.6
+1961 Asia 35.2, China 26.2, Asia without China 40.7
+1963 Asia 43.7, China 49.1, Asia without China 40.5
+
+== Task 2: Vietnam ==
+      young   old  total
+Year                    
+1950   52.0   6.5   58.5
+2021   32.8  12.7   45.5
+Highest total: 1967 94.8 | lowest total: 2013 43.3
+1950 median age 24.3
+2021 median age 33.1
+1950 aged 0-9: 5.9 million; men per 100 women: {'0-9': 100.3, '10-19': 99.0, '20-29': 98.8, '30-39': 100.9, '40-49': 98.6, '50-59': 92.8, '60-69': 85.9, '70-79': 76.5, '80-89': 63.8, '90+': 37.9}
+2021 aged 0-9: 14.9 million; men per 100 women: {'0-9': 111.2, '10-19': 108.3, '20-29': 102.3, '30-39': 97.8, '40-49': 100.8, '50-59': 90.8, '60-69': 83.8, '70-79': 67.1, '80-89': 43.5, '90+': 20.4}
+
+== Task 3: PCA ==
+Age group   PC1   PC2
+      0-4  0.33 -0.14
+      5-9  0.33 -0.14
+    10-14  0.33 -0.16
+    15-19  0.32 -0.15
+    20-29  0.25  0.40
+    30-39 -0.08  0.71
+    40-49 -0.29  0.28
+    50-59 -0.33 -0.03
+    60-69 -0.33 -0.17
+    70-79 -0.31 -0.26
+      80+ -0.31 -0.27
+Correlation with birth rate: {'PC1': 0.94, 'PC2': -0.21, 'Birth rate': 1.0} share 0-4: 0.996
+Share 20-49: {'Qatar': 73.1, 'United Arab Emirates': 72.4, 'Oman': 60.5, 'Bahrain': 60.3} median 41.1
+                      PC1  PC2  Birth rate
+Country                                   
+Japan                -5.5 -2.6         6.7
+Uganda                4.6 -1.1        37.6
+Vietnam              -0.8  1.1        15.7
+Qatar                -0.6  7.5        10.7
+United Arab Emirates -0.7  7.3         9.7
+Oman                  0.6  4.7        19.5
+Bahrain              -0.6  4.6        13.3
+
+== Task 4: K-means ==
+k=1: within sum of squares 36.88
+k=2: within sum of squares 16.41, silhouette 0.47, Calinski-Harabasz 198, same clusters for 40 of 50 seeds
+k=3: within sum of squares 8.54, silhouette 0.48, Calinski-Harabasz 262, same clusters for 50 of 50 seeds
+k=4: within sum of squares 6.45, silhouette 0.44, Calinski-Harabasz 247, same clusters for 4 of 50 seeds
+k=5: within sum of squares 5.12, silhouette 0.37, Calinski-Harabasz 242, same clusters for 0 of 50 seeds
+k=6: within sum of squares 4.49, silhouette 0.38, Calinski-Harabasz 223, same clusters for 2 of 50 seeds
+k=7: within sum of squares 3.90, silhouette 0.36, Calinski-Harabasz 217, same clusters for 1 of 50 seeds
+k=3 against Tableau: adjusted Rand index 1.00; lowest between seeds 1.00
+k=3 with z-scores: same as Tableau at 0.84 (adjusted Rand index)
+Correlations: {'birth': 1.0, 'death': -0.15, 'infant': 0.89, 'aged': -0.8}
+Cluster      Cluster 1  Cluster 2  Cluster 3
+birth  mean       17.9       32.9        9.8
+       min         6.9       22.7        5.9
+       max        29.5       45.9       13.5
+death  mean        5.6        7.9       10.1
+       min         1.0        4.8        6.0
+       max         8.9       13.0       16.3
+infant mean       14.3       46.7        4.4
+       min         1.9       26.1        1.3
+       max        35.8       76.6       13.6
+aged   mean        6.5        3.1       17.9
+       min         1.2        1.6       11.3
+       max        12.2        5.4       29.2
+Silhouette by cluster: {'Cluster 1': 0.46, 'Cluster 2': 0.44, 'Cluster 3': 0.52}
+Countries below 0.1: {'Tajikistan': 0.02, 'Singapore': 0.04, 'North Korea': 0.04, 'Laos': 0.05, 'Mauritius': 0.05, 'Turkmenistan': 0.05, 'China': 0.06, 'Chile': 0.08}
+           birth  death  infant  aged
+Country                              
+China       10.3    7.1     6.6  12.0
+Singapore    6.9    4.5     1.9  12.2
+Laos        22.8    6.5    36.7   4.2
+Qatar       10.7    1.0     5.2   1.2
+Vietnam     15.7    6.7    16.7   8.1
+
+== Task 5: neighbors against random shuffles ==
+NetworkX assortativity: 0.24
+48 countries, 105 borders: assortativity 0.24 (random mean -0.02, as high in 0.6%); mean difference 6.6, all pairs 7.9 (as low in 1.2%)
+Without North Africa:
+43 countries, 93 borders: assortativity 0.25 (random mean -0.03, as high in 0.5%); mean difference 5.8, all pairs 6.6 (as low in 5.2%)
+Largest gaps: [(('Djibouti', 'Somalia'), np.float64(21.8)), (('Algeria', 'Niger'), np.float64(22.6)), (('Libya', 'Chad'), np.float64(25.5)), (('Libya', 'Niger'), np.float64(27.2))]
+
+== Task 6: weighted and unweighted Louvain ==
+weighted: 6 groups, modularity 0.64, same for 44 of 50 seeds, variance explained 50% (all seeds 48%-61%)
+borders only: 5 groups, modularity 0.57, same for 8 of 50 seeds, variance explained 9% (all seeds 3%-48%)
+Agreement of the two results: adjusted Rand index 0.47
+Weighted, without North Africa: variance explained 22%
+
+== Task 7: gaps between the ordered values ==
+birth {'Singapore': 6.9, 'Thailand': 9.4, 'Malaysia': 15.6, 'Vietnam': 15.7, 'Indonesia': 16.9, 'Myanmar': 17.7, 'Cambodia': 20.3, 'Philippines': 22.3, 'Laos': 22.8, 'East Timor': 25.6}
+  gap at the median 0.8, largest gap 6.2 before Malaysia
+infant {'Singapore': 1.9, 'Malaysia': 7.3, 'Thailand': 7.7, 'Vietnam': 16.7, 'Indonesia': 19.8, 'Cambodia': 22.4, 'Philippines': 22.8, 'East Timor': 35.2, 'Myanmar': 35.8, 'Laos': 36.7}
+  gap at the median 2.6, largest gap 12.4 before East Timor
+aged {'Laos': 4.2, 'Cambodia': 5.0, 'Philippines': 5.1, 'East Timor': 5.4, 'Myanmar': 6.3, 'Indonesia': 6.6, 'Malaysia': 6.8, 'Vietnam': 8.1, 'Singapore': 12.2, 'Thailand': 13.2}
+  gap at the median 0.3, largest gap 4.1 before Singapore
+
+== Task 8: do the ranges separate the full clusters? ==
+          birth       infant        aged      
+            min   max    min   max   min   max
+Cluster                                       
+Cluster 1   6.9  29.5    1.9  35.8   1.2  12.2
+Cluster 2  22.7  45.9   26.1  76.6   1.6   5.4
+Cluster 3   5.9  13.5    1.3  13.6  11.3  29.2
+birth, Cluster 1 and Cluster 2: overlap 22.7-29.5, 25 countries
+birth, Cluster 1 and Cluster 3: overlap 6.9-13.5, 60 countries
+birth, Cluster 2 and Cluster 3: no overlap
+infant, Cluster 1 and Cluster 2: overlap 26.1-35.8, 19 countries
+infant, Cluster 1 and Cluster 3: overlap 1.9-13.6, 78 countries
+infant, Cluster 2 and Cluster 3: no overlap
+aged, Cluster 1 and Cluster 2: overlap 1.6-5.4, 71 countries
+aged, Cluster 1 and Cluster 3: overlap 11.3-12.2, 7 countries
+aged, Cluster 2 and Cluster 3: no overlap
+4 random countries per cluster: no overlap in 24% of 2000 tries

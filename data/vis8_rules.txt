@@ -1,0 +1,13 @@
+161 {'Cluster 1': 57, 'Cluster 2': 52, 'Cluster 3': 52} Births 5.9-45.9; Infant deaths 1.3-76.6; Aged 65+ 1.2-29.2%
+113 {'Cluster 1': 57, 'Cluster 2': 52, 'Cluster 3': 4} Births 6.9-45.9; Infant deaths 1.9-76.6; Aged 65+ 1.2-13.0%
+57 {'Cluster 1': 5, 'Cluster 2': 52, 'Cluster 3': 0} Births 17.1-45.9; Infant deaths 26.1-76.6; Aged 65+ 1.6-6.8%
+    exceptions: {'Bolivia': {'birth': 22.3, 'infant': 28.4, 'aged': 5.0, 'cluster': 'Cluster 1'}, 'Dominican Republic': {'birth': 19.3, 'infant': 27.9, 'aged': 6.8, 'cluster': 'Cluster 1'}, 'India': {'birth': 17.1, 'infant': 28.0, 'aged': 6.5, 'cluster': 'Cluster 1'}, 'Myanmar': {'birth': 17.7, 'infant': 35.8, 'aged': 6.3, 'cluster': 'Cluster 1'}, 'South Africa': {'birth': 21.3, 'infant': 26.5, 'aged': 5.9, 'cluster': 'Cluster 1'}}
+56 {'Cluster 1': 52, 'Cluster 2': 0, 'Cluster 3': 4} Births 6.9-29.5; Infant deaths 1.9-25.2; Aged 65+ 1.2-13.0%
+    exceptions: {'Armenia': {'birth': 12.9, 'infant': 10.4, 'aged': 12.0, 'cluster': 'Cluster 3'}, 'China': {'birth': 10.3, 'infant': 6.6, 'aged': 12.0, 'cluster': 'Cluster 3'}, 'Mauritius': {'birth': 10.2, 'infant': 13.6, 'aged': 11.3, 'cluster': 'Cluster 3'}, 'Moldova': {'birth': 12.9, 'infant': 12.7, 'aged': 13.0, 'cluster': 'Cluster 3'}}
+52 {'Cluster 1': 0, 'Cluster 2': 52, 'Cluster 3': 0} Births 22.7-45.9; Infant deaths 26.1-76.6; Aged 65+ 1.6-5.4%
+    exceptions: {}
+48 {'Cluster 1': 0, 'Cluster 2': 0, 'Cluster 3': 48} Births 5.9-13.5; Infant deaths 1.3-8.7; Aged 65+ 13.2-29.2%
+    exceptions: {}
+45 {'Cluster 1': 45, 'Cluster 2': 0, 'Cluster 3': 0} Births 9.7-29.5; Infant deaths 5.2-25.2; Aged 65+ 1.2-9.9%
+    exceptions: {}
+Final groups: [57, 56, 48] countries in total: 161 in the main cluster of their group: 152

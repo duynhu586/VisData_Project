@@ -1,0 +1,26 @@
+# Only the files of report version 4 are shared
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/code/
+!/data/
+!/figures/
+!/report/
+__pycache__/
+/code/vis7_galactic_lattice.py
+/code/vis8_galactic_clusters.py
+/figures/*
+!/figures/vis1_birth_rate_by_region.png
+!/figures/vis2b_three_pyramids.png
+!/figures/vis3b_paths.png
+!/figures/vis4_kmeans_clusters.png
+!/figures/vis4b_changes_map.png
+!/figures/vis5c_network_over_time.png
+!/figures/vis6b_three_maps.png
+!/figures/vis7c_stages.png
+!/figures/vis8b_rules.png
+/report/*
+!/report/report_v4.pdf
+!/report/report_v4.tex
+!/report/*.twbx

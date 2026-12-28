@@ -1,0 +1,100 @@
+== Task 1: births per 1,000 women aged 15-49 ==
+Year                                   1950   1985   2021
+Country name                                             
+Africa (UN)                           203.4  196.1  134.7
+Asia (UN)                             173.8  117.5   57.6
+Europe (UN)                            79.6   56.6   42.0
+Latin America and the Caribbean (UN)  182.2  120.6   55.9
+Northern America (UN)                  90.4   59.5   48.2
+Oceania (UN)                          114.0   80.6   64.6
+Africa / Europe: {1950: 2.6, 1985: 3.5, 2021: 3.2}
+Gap: {1950: 123.8, 1985: 139.6, 2021: 92.7} without Africa: {1950: 102.5, 1985: 64.1, 2021: 22.5}
+
+== Task 2: Vietnam in three years ==
+Year       1950  1967  2021
+Age group                  
+0-9        23.3  31.0  15.3
+10-19      19.5  21.6  14.5
+20-29      16.8  11.9  15.2
+30-39      13.9  11.2  16.4
+40-49      11.5   9.0  14.4
+50-59       8.1   7.1  10.8
+60-69       4.7   5.2   8.3
+70-79       1.9   2.5   3.6
+80-89       0.3   0.6   1.4
+90+         0.0   0.0   0.3
+Median age: {1950: 24.3, 1967: 18.8, 2021: 33.1} lowest: 1969 18.7
+Dependency ratio: {1950: 58.5, 1967: 94.8, 2013: 43.3, 2021: 45.5} highest: 1967 lowest: 2013
+1950: young 52.0, older 6.5 for 100 adults; men for 100 women: aged 0-9 100, aged 80-89 64
+1967: young 84.3, older 10.5 for 100 adults; men for 100 women: aged 0-9 104, aged 80-89 60
+2021: young 32.8, older 12.7 for 100 adults; men for 100 women: aged 0-9 111, aged 80-89 44
+
+== Task 3: paths on the PCA axes of 2019 ==
+             PC1                      PC2                    
+Year        1950 1970 1990 2005 2021 1950 1970 1990 2005 2021
+Country                                                      
+France      -1.3 -1.0 -1.7 -2.9 -3.6 -0.3 -0.7 -0.0 -0.6 -1.8
+Japan        2.1  0.2 -2.2 -4.1 -5.6 -0.4  1.4 -0.0 -0.8 -2.8
+Niger        4.5  4.3  4.0  3.9  4.2 -1.2 -1.5 -1.2 -1.5 -1.8
+Qatar        3.0  2.5  1.5  0.1 -1.7 -1.1  1.9  4.2  5.0  7.0
+South Korea  2.9  3.1  1.4 -1.5 -4.3 -0.9 -0.9  1.6  1.8 -0.2
+Vietnam      1.6  2.5  2.7  1.1 -1.1  0.3 -1.9 -0.6  0.8  1.0
+Youngest year (highest PC1): [['France', 1975], ['Japan', 1950], ['Niger', 1950], ['Qatar', 1976], ['South Korea', 1962], ['Vietnam', 1978]]
+PC1 lower (older) in 2021 than in 1950: 127 of 161; largest moves: {'Japan': -7.7, 'Hong Kong': -7.5, 'Taiwan': -7.5}
+
+== Task 4: cluster changes ==
+Same as Tableau in 2019: 161 of 161
+           1950  1970  1990  2005  2019
+Cluster 1     9    26    32    57    57
+Cluster 2   150   123    97    63    52
+Cluster 3     2    12    32    41    52
+2019       Cluster 1  Cluster 2  Cluster 3
+1990                                      
+Cluster 1         16          0         16
+Cluster 2         41         52          4
+Cluster 3          0          0         32
+From 2 to 3: ['Albania', 'Armenia', 'China', 'Georgia']
+Changed since 1990: 61 countries
+Countries with a step back in at least one year: 18 ['Armenia', 'Bosnia and Herzegovina', 'Cyprus', 'Czechia', 'Estonia', 'France', 'Indonesia', 'Ireland', 'Kyrgyzstan', 'Latvia', 'Lithuania', 'New Zealand', 'North Korea', 'Norway', 'Portugal', 'Romania', 'Syria', 'United States']
+Steps back between 1950 and 2019: 0
+With z-scores, forward: 60 back: ['Ireland']
+1990 to 2019, countries where births fell: 161 infant deaths fell: 160 share 65+ rose: 134
+Africa: 50 countries, moved: ['Algeria', 'Egypt', 'Libya', 'Mauritius', 'Morocco', 'South Africa', 'Tunisia'] still in cluster 2: 43
+Vietnam in 1990 and 2019: Cluster 2 Cluster 1
+No ISO code: []
+
+== Task 6: communities in three years ==
+1960: North Africa is a separate group for 0 of 50 seeds, highest modularity of all seeds 0.656
+1960: 7 groups, same for 27 of 50 seeds, modularity 0.654, variance explained 49%
+  Community 1: mean 50.4 (46.4-58.2): Algeria, Gambia, Libya, Mali, Mauritania, Morocco, Niger, Senegal, Tunisia
+  Community 2: mean 45.1 (39.5-47.7): Botswana, Eswatini, Lesotho, Mozambique, Namibia, South Africa, Zimbabwe
+  Community 3: mean 47.1 (46.5-47.5): Djibouti, Egypt, Eritrea, Ethiopia, Somalia, Sudan
+  Community 4: mean 47.2 (45.7-48.9): Guinea, Guinea-Bissau, Liberia, Sierra Leone
+  Community 5: mean 42.1 (31.9-46.1): Cameroon, Central African Republic, Chad, Congo, Equatorial Guinea, Gabon, Nigeria
+  Community 6: mean 48.7 (45.1-54.6): Benin, Burkina Faso, Cote d'Ivoire, Ghana, Togo
+  Community 7: mean 50.3 (46.6-55.2): Angola, Burundi, Democratic Republic of Congo, Kenya, Malawi, Rwanda, South Sudan, Tanzania, Uganda, Zambia
+1990: North Africa is a separate group for 50 of 50 seeds, highest modularity of all seeds 0.646
+1990: 6 groups, same for 50 of 50 seeds, modularity 0.646, variance explained 52%
+  Community 1: mean 29.8 (26.4-33.2): Algeria, Egypt, Libya, Morocco, Tunisia
+  Community 2: mean 40.8 (31.0-51.3): Angola, Botswana, Eswatini, Lesotho, Malawi, Mozambique, Namibia, South Africa, Zambia, Zimbabwe
+  Community 3: mean 44.6 (37.1-49.9): Djibouti, Eritrea, Ethiopia, Somalia, Sudan
+  Community 4: mean 44.9 (40.4-51.6): Burkina Faso, Cote d'Ivoire, Gambia, Ghana, Guinea, Guinea-Bissau, Liberia, Mali, Mauritania, Senegal, Sierra Leone, Togo
+  Community 5: mean 47.2 (43.5-55.4): Burundi, Central African Republic, Democratic Republic of Congo, Kenya, Rwanda, South Sudan, Tanzania, Uganda
+  Community 6: mean 45.4 (37.6-55.2): Benin, Cameroon, Chad, Congo, Equatorial Guinea, Gabon, Niger, Nigeria
+2019: North Africa is a separate group for 50 of 50 seeds, highest modularity of all seeds 0.640
+2019: 6 groups, same for 44 of 50 seeds, modularity 0.640, variance explained 50%
+  Community 1: mean 20.2 (17.2-23.6): Algeria, Egypt, Libya, Morocco, Tunisia
+  Community 2: mean 31.3 (21.3-37.6): Botswana, Burundi, Eswatini, Lesotho, Malawi, Mozambique, Namibia, Rwanda, South Africa, Tanzania, Uganda, Zambia, Zimbabwe
+  Community 3: mean 31.7 (22.7-44.5): Djibouti, Eritrea, Ethiopia, Kenya, Somalia, South Sudan, Sudan
+  Community 4: mean 33.6 (32.1-35.4): Cote d'Ivoire, Gambia, Guinea, Guinea-Bissau, Liberia, Mauritania, Senegal, Sierra Leone
+  Community 5: mean 36.1 (28.3-42.7): Angola, Cameroon, Central African Republic, Congo, Democratic Republic of Congo, Equatorial Guinea, Gabon
+  Community 6: mean 38.3 (28.6-45.9): Benin, Burkina Faso, Chad, Ghana, Mali, Niger, Nigeria, Togo
+Agreement with 2019 (adjusted Rand index): {1960: 0.38, 1990: 0.51, 2019: 1.0}
+
+== Task 8: the two rules of GALACTIC in other years ==
+1970: 143 of 161 countries; {'Cluster 1': {'Cluster 1': 16, 'Cluster 2': 0, 'Cluster 3': 7}, 'Cluster 2': {'Cluster 1': 10, 'Cluster 2': 123, 'Cluster 3': 1}, 'Cluster 3': {'Cluster 1': 0, 'Cluster 2': 0, 'Cluster 3': 4}}
+1990: 139 of 161 countries; {'Cluster 1': {'Cluster 1': 26, 'Cluster 2': 0, 'Cluster 3': 15}, 'Cluster 2': {'Cluster 1': 6, 'Cluster 2': 97, 'Cluster 3': 1}, 'Cluster 3': {'Cluster 1': 0, 'Cluster 2': 0, 'Cluster 3': 16}}
+2005: 141 of 161 countries; {'Cluster 1': {'Cluster 1': 47, 'Cluster 2': 1, 'Cluster 3': 9}, 'Cluster 2': {'Cluster 1': 10, 'Cluster 2': 62, 'Cluster 3': 0}, 'Cluster 3': {'Cluster 1': 0, 'Cluster 2': 0, 'Cluster 3': 32}}
+2019: 152 of 161 countries; {'Cluster 1': {'Cluster 1': 52, 'Cluster 2': 0, 'Cluster 3': 4}, 'Cluster 2': {'Cluster 1': 5, 'Cluster 2': 52, 'Cluster 3': 0}, 'Cluster 3': {'Cluster 1': 0, 'Cluster 2': 0, 'Cluster 3': 48}}
+Best cuts on aged and infant: (156, 13.0, 28.7)
+Best cuts on aged and birth: (151, 13.0, 24.9)

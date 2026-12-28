@@ -1,0 +1,49 @@
+Country,ISO code,Birth rate,Community
+Algeria,DZA,23.304772992025452,Community 1
+Egypt,EGY,23.56935568304354,Community 1
+Libya,LBY,18.732441428296333,Community 1
+Morocco,MAR,18.358293110947127,Community 1
+Tunisia,TUN,17.2267826920343,Community 1
+Botswana,BWA,24.872534959125176,Community 2
+Burundi,BDI,36.307274255025625,Community 2
+Eswatini,SWZ,25.22015697405995,Community 2
+Lesotho,LSO,26.856598568546666,Community 2
+Malawi,MWI,33.60744015849611,Community 2
+Mozambique,MOZ,37.36286965667712,Community 2
+Namibia,NAM,28.482233651918868,Community 2
+Rwanda,RWA,30.7943986725702,Community 2
+South Africa,ZAF,21.274548927076015,Community 2
+Tanzania,TZA,37.14235884657993,Community 2
+Uganda,UGA,37.63112389193193,Community 2
+Zambia,ZMB,35.450166203512225,Community 2
+Zimbabwe,ZWE,31.580491221982513,Community 2
+Djibouti,DJI,22.734658039718845,Community 3
+Eritrea,ERI,29.068665741211532,Community 3
+Ethiopia,ETH,33.13567691859988,Community 3
+Kenya,KEN,28.481955725226438,Community 3
+Somalia,SOM,44.50779760760568,Community 3
+South Sudan,SSD,29.048562661345677,Community 3
+Sudan,SDN,34.8416171949301,Community 3
+Cote d'Ivoire,CIV,34.56772077714067,Community 4
+Gambia,GMB,34.312893153205295,Community 4
+Guinea,GIN,35.444122583379105,Community 4
+Guinea-Bissau,GNB,32.105701206824804,Community 4
+Liberia,LBR,32.24546616144698,Community 4
+Mauritania,MRT,33.73881377865545,Community 4
+Senegal,SEN,33.49636077184473,Community 4
+Sierra Leone,SLE,32.555677204563786,Community 4
+Angola,AGO,39.69778687942903,Community 5
+Cameroon,CMR,36.15974840454757,Community 5
+Central African Republic,CAF,42.077396148333115,Community 5
+Congo,COG,31.694734771132577,Community 5
+Democratic Republic of Congo,COD,42.70334090042032,Community 5
+Equatorial Guinea,GNQ,31.724292466953457,Community 5
+Gabon,GAB,28.34017303463368,Community 5
+Benin,BEN,37.67585920214593,Community 6
+Burkina Faso,BFA,36.71560190186562,Community 6
+Chad,TCD,44.25577241656595,Community 6
+Ghana,GHA,28.583516161609307,Community 6
+Mali,MLI,42.43174767095354,Community 6
+Niger,NER,45.896073095199505,Community 6
+Nigeria,NGA,37.86373641508181,Community 6
+Togo,TGO,32.763551254365325,Community 6

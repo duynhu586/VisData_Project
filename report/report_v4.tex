@@ -1,0 +1,828 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.5cm,bottom=1.4cm,footskip=14pt]{geometry}
+\usepackage{lmodern,graphicx,booktabs,array,enumitem,titlesec}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=*}
+\titlespacing*{\section}{0pt}{0pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+\pagestyle{plain}
+\newcommand{\fig}[2]{\begin{center}\includegraphics[width=#1\textwidth]{../figures/#2.png}\end{center}}
+\begin{document}
+
+\section*{Introduction}
+
+A country with many children needs schools. A country with many older people needs pensions and health care. This project
+asks one general question: \textbf{do countries follow the same path from a young to an old population, and at what speed?}
+Eight visualizations answer a part of it, from world regions to small groups of countries. Most of them compare places \emph{and} years.
+
+\subsection*{Data}
+We used the course files of the Population and Demography dataset: \texttt{births}, \texttt{deaths} and the
+\texttt{population} files. They cover 1950 to 2021. The file names and years match the Population and Demography Explorer of
+Our World in Data, which uses the World Population Prospects of the United Nations [1]. The values are estimates, not only
+registered births and deaths.
+
+Visualizations 3 to 8 use \textbf{2019} as the reference year, because it is the last year before COVID-19, and the pandemic changed the number of
+deaths. Then they go back in time. They use real countries with \textbf{at least 1 million people} in 2019, because rates are unstable in very small
+countries. This gives 161 countries.
+
+\subsection*{The eight visualizations}
+\begin{center}
+\begin{tabular}{@{}r l l l@{}}
+\toprule
+& Question & Method & Course part \\
+\midrule
+1 & Did birth rates become more similar between regions? & Line chart & Bases: Tableau \\
+2 & How did the age structure of Vietnam change? & Population pyramids & Bases: Tableau \\
+3 & Do countries follow the same path from young to old? & PCA & Bases: reduction + Tableau \\
+4 & Which countries changed their profile since 1990? & K-means & Bases: clustering + Tableau \\
+5 & Is the link between African neighbors stronger today? & Border network & Advanced: network graph \\
+6 & Did the groups of similar neighbors change? & Louvain & Advanced: clustering + Tableau \\
+7 & Who passed the same stage in Southeast Asia, and when? & Concepts, entropy & Advanced: GALACTIC \\
+8 & Can simple rules explain the clusters of 4? & Concepts, entropy & Advanced: GALACTIC \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Design rules used in all figures}
+\begin{itemize}
+\item \textbf{One message in the title} and a source note (Lab 4).
+\item \textbf{Position and length for the main values}, because we read them more precisely than color (Lab 1).
+\item \textbf{Color by data type} (Lab 1): separate Okabe--Ito colors for categories, and the viridis scale for values from low to
+high. Both are safe for color-blind people.
+\item \textbf{A color has a meaning only inside one figure.} For example, blue is Europe in figure 1 and men in figure 2. Clusters
+keep the same color in figures 4 and 8.
+\end{itemize}
+
+\subsection*{Tools and files}
+Python prepares the data and makes figures 5, 7 and 8. Tableau makes figures 1, 2, 3, 4 and 6. We wrote the first version of the
+Tableau workbook with a script, then opened it in Tableau, which drew the charts and calculated the clusters of visualization 4.
+The charts are in \texttt{tableau\_charts.twbx} (figure 1 and the clusters of 2019) and \texttt{tableau\_charts\_v3.twbx} (figures 2, 3, 4 and 6). The numbers of this
+report come from \texttt{checks.py}, \texttt{history.py} and the scripts of figures 5, 7 and 8. The numbers [1] to [10] refer to the sources on the last page.
+
+\newpage
+\section*{Visualization 1 -- Information page: birth rate by region}
+
+\textbf{Question:} did birth rates become more similar between world regions from 1950 to 2021?
+This matters because the birth rate changes the number of children and, later, the number of workers in each region.
+
+\fig{0.92}{vis1_birth_rate_by_region}
+
+\textbf{Data.} The figure shows births per 1,000 people for the six regions of the United Nations in each year from 1950 to 2021
+(432 values). Each line is a region.
+
+\subsection*{Results}
+\begin{itemize}
+\item \textbf{Every region fell, but not at the same speed.} Latin America and the Caribbean fell by 66\% (43.6 to 14.8) and Asia by
+66\% (41.7 to 14.3). Africa fell by only 32\% (48.1 to 32.6). Its fall was slow before 1985 (1.1 every 10 years), then faster (3.3).
+\item \textbf{Five regions became more similar, but Africa did not join them.} Without Africa, the gap between the highest and the lowest region
+fell from 21.4 to 6.3. With Africa, it fell only from 25.9 to 23.3. In 2021, the African rate was 3.5 times the European rate, against
+2.2 times in 1950.
+\item \textbf{Age structure explains only a small part of this gap.} We also divided births by women aged 15--49 only. The African rate is still 3.2 times the
+European rate in 2021, against 2.6 times in 1950.
+\item \textbf{Exception: Asia in 1961.} The rate fell to 35.2, then rose to 43.7 in 1963. China explains this: its own rate was
+26.2 in 1961 and 49.1 in 1963, while Asia without China stayed almost the same (40.7 and 40.5).
+\end{itemize}
+
+\subsection*{Interpretation}
+\textbf{The data proves} that the regions changed at different speeds, and that the change of 1961 comes from China. \textbf{It does not show why.}
+The dates match the Chinese famine of 1959--1961, when many births were lost or postponed [4]. For the long fall, possible reasons are
+lower child mortality, changes in the economy and more power for women [2]. For Africa, another study also found that fertility fell more
+slowly in sub-Saharan Africa than in Asia, Latin America and Northern Africa [3].
+
+\newpage
+\section*{Visualization 1 -- Technical page: line chart in Tableau}
+
+\subsection*{1. Data and method}
+We joined \texttt{births} and \texttt{population\_both} by region and year, and kept the six regions with ``(UN)'' in their name:
+\[ \mbox{birth rate} = \mbox{births} \div \mbox{population} \times 1{,}000 \]
+We used a rate because the regions have very different populations. In Tableau, Year is a continuous dimension on Columns, the birth
+rate is on Rows, and the region is on Color.
+
+\subsection*{2. Design choices}
+\begin{itemize}
+\item \textbf{Why a line chart:} the question is about change over time. All lines share one scale, so both the level and the gap can be
+read by position, the most precise encoding (Lab 1).
+\item \textbf{Zero on the axis:} a line chart does not need it (Lab 1). We kept it so that ratios can also be compared.
+\item \textbf{Rejected alternative:} one small chart for each region. It would show each fall clearly, but it would hide the gap between
+regions, which is our question.
+\item \textbf{Legend:} Lab 1 prefers labels at the end of the lines. We tried them, but three regions finish between 14.3 and 15.6, so the
+labels were on top of each other.
+\end{itemize}
+
+\subsection*{3. Size and speed of the change}
+\begin{center}
+\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+Region & 1950 & 1985 & 2021 & Total fall & \multicolumn{2}{c}{Fall every 10 years} \\
+& & & & & 1950--1985 & 1985--2021 \\
+\midrule
+Africa & 48.1 & 44.4 & 32.6 & 32\% & 1.1 & 3.3 \\
+Asia & 41.7 & 28.9 & 14.3 & 66\% & 3.6 & 4.1 \\
+Europe & 22.2 & 14.1 & 9.2 & 58\% & 2.3 & 1.3 \\
+Latin America and the Caribbean & 43.6 & 29.9 & 14.8 & 66\% & 3.9 & 4.2 \\
+Northern America & 23.1 & 15.7 & 10.9 & 53\% & 2.1 & 1.3 \\
+Oceania & 27.6 & 20.2 & 15.6 & 44\% & 2.1 & 1.3 \\
+\midrule
+Gap, highest $-$ lowest & 25.9 & 30.3 & 23.3 & & & \\
+Gap without Africa & 21.4 & 15.8 & 6.3 & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+We cut the period at 1985 because it is the middle. The gap first became larger, because Africa was slow, and then smaller. Europe has
+the lowest rate in all years except 1972 to 1976, when Northern America was lower.
+
+\subsection*{4. Second measure: births per 1,000 women aged 15 to 49}
+An old population has fewer women who can have children, so its birth rate is lower. This second measure removes most of this effect.
+\begin{center}
+\begin{tabular}{@{}l r r r r r r r r@{}}
+\toprule
+& Africa & Asia & Europe & Latin Am. & N. America & Oceania & Gap & Without Africa \\
+\midrule
+1950 & 203.4 & 173.8 & 79.6 & 182.2 & 90.4 & 114.0 & 123.8 & 102.5 \\
+1985 & 196.1 & 117.5 & 56.6 & 120.6 & 59.5 & 80.6 & 139.6 & 64.1 \\
+2021 & 134.7 & 57.6 & 42.0 & 55.9 & 48.2 & 64.6 & 92.7 & 22.5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Both measures give the same conclusion: five regions became similar, and Africa stayed apart.
+
+\subsection*{5. Limitations}
+\begin{itemize}
+\item The second measure gives the same weight to all women from 15 to 49, but most births are in the middle of this range. The dataset does not give
+births by age of the mother.
+\item A region is an average. China alone can move the line of Asia, as in 1961.
+\end{itemize}
+
+\newpage
+\section*{Visualization 2 -- Information page: age structure of Vietnam}
+
+\textbf{Question:} did Vietnam become older in a regular way between 1950 and 2021, and did the balance between men and women change?
+This matters because fewer young people will have to support more older people.
+
+\fig{0.95}{vis2b_three_pyramids}
+
+\textbf{Data.} The figure shows 10 age groups for men (left) and women (right) in 1950, in 1967 and in 2021. In 1967, children and older people were most
+numerous compared with adults. The length of a bar is the share of the total population of that year.
+
+\subsection*{Results}
+\begin{itemize}
+\item \textbf{Vietnam first became younger.} The median age fell from 24.3 years in 1950 to 18.8 in 1967. In 1967, 31.0\% of the people were under 10.
+\item \textbf{Then it became older quickly.} The median age was 33.1 years in 2021. People aged 60 or older were 6.9\% of the population in 1950 and 13.5\% in
+2021. The share of people under 10 fell to 15.3\%, but their number still rose from 5.9 million in 1950 to 14.9 million in 2021, because the whole population grew.
+\item \textbf{Exception: boys.} In 2021, there were 111 boys for 100 girls aged 0--9, against 100 in 1950. In old age it is the opposite:
+44 men for 100 women aged 80--89.
+\end{itemize}
+
+\subsection*{Interpretation}
+\textbf{The data proves} that ageing was not regular: the pyramid became wider at the bottom before it became narrow. \textbf{It does not show why.}
+The demographic transition gives a possible explanation: child deaths fall first, so more children survive, and births fall later [2].
+
+For boys, a report on the 2019 census gives 111.5 boys for 100 girls at birth, while the normal level is 105 to 106. It explains
+this by a preference for sons, smaller families and new technologies that make sex selection possible [5].
+
+\newpage
+\section*{Visualization 2 -- Technical page: population pyramids in Tableau}
+
+\subsection*{1. Data and method}
+We used \texttt{population\_female}, \texttt{population\_male} and \texttt{population\_both} for Vietnam. Each bar is the population of the
+group divided by the total population of the year, $\times$ 100. We grouped the ages by 10 years, because the dataset has only 10-year groups
+after age 20. In Tableau, a calculated field multiplies the share of men by $-1$, so that their bars go to the left. The number format
+hides the minus sign.
+
+\subsection*{2. Design choices}
+\begin{itemize}
+\item \textbf{Why pyramids:} they show age and sex together. Bars encode values by length, which is precise, and they start at zero (Lab 1).
+\item \textbf{Side by side with the same scale:} small multiples make a comparison easy (Lab 2).
+\item \textbf{Rejected alternative:} the number of people instead of the share. The population grew from 25.1 to 97.5 million, so the 1950
+pyramid would be very small and its shape difficult to compare.
+\item \textbf{Why 1967:} with only the first and the last year, the change looks regular. We chose the year with the highest dependency ratio (see below).
+\end{itemize}
+
+\subsection*{3. Median age and dependency ratio}
+The median age divides the population into two equal halves. We estimated it inside its age group, with the assumption that ages are
+spread evenly in the group. The dependency ratio is the number of people under 15 or aged 65+ for 100 people aged 15 to 64.
+\begin{center}
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+& 1950 & 1967 & 2021 \\
+\midrule
+Median age (years) & 24.3 & 18.8 & 33.1 \\
+Young people (under 15) for 100 people aged 15--64 & 52.0 & 84.3 & 32.8 \\
+Older people (65+) for 100 people aged 15--64 & 6.5 & 10.5 & 12.7 \\
+Total dependency ratio & 58.5 & 94.8 & 45.5 \\
+\midrule
+Men for 100 women, aged 0--9 & 100 & 104 & 111 \\
+Men for 100 women, aged 80--89 & 64 & 60 & 44 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The total ratio is \emph{lower} in 2021, although the population is older, because the fall in children is larger than the rise in older
+people. This period may be ending: the ratio was highest in 1967 and lowest in 2013 (43.3), and it was 45.5 in 2021. The median age was lowest in
+1969 (18.7), so 1967 is close to the youngest year for both measures.
+
+\subsection*{4. Limitations}
+\begin{itemize}
+\item Three years do not show every change. For example, the figure does not show the lowest dependency ratio in 2013.
+\item The dependency ratio uses age only. Some people over 65 work, and some people aged 15 to 64 do not.
+\end{itemize}
+
+\newpage
+\section*{Visualization 3 -- Information page: paths from young to old}
+
+\textbf{Question:} do countries follow the same path from a young to an old population, and at the same speed?
+This matters because countries that are still young could see their future in countries that are ahead.
+
+\fig{0.95}{vis3b_paths}
+
+\textbf{Data.} Each grey point is a country in 2019. Its position comes from the shares of 11 age groups, reduced to two axes. Each colored line shows
+one country from 1950 to 2021. We chose six countries with very different paths. Points that are close have a similar age structure.
+
+\subsection*{Results}
+\begin{itemize}
+\item \textbf{Most countries moved from right to left.} On PC1, 127 of the 161 countries were older in 2021 than in 1950. Japan
+moved most: from 2.1 to $-5.6$.
+\item \textbf{The path is similar, but the speed is not.} Vietnam in 2021 ($-1.1$ on PC1, 1.0 on PC2) is between the positions of Japan in 1970 (0.2 and 1.4) and
+1990 ($-2.2$ and 0.0). South Korea moved from 1.4 to $-4.3$ on PC1 in only 31 years (1990 to 2021). In the same years, France moved from $-1.7$ to $-3.6$.
+\item \textbf{Exceptions: Niger and Qatar.} Niger almost did not move (4.5 in 1950, 4.2 in 2021). Qatar left the common path and went up (PC2 from $-1.1$ to 7.0). In
+2019, people aged 20--49 were 73\% of its population. The median of the 161 countries was 41\%.
+\end{itemize}
+
+\subsection*{Interpretation}
+\textbf{The data proves} that the general direction is from young to old, and that at least two countries do not follow the common curve. \textbf{It does
+not prove that Niger will follow it later}, and it does not show why the speed is different. Fewer births and longer lives are a possible explanation [2]. For Qatar,
+migration for work is a probable reason: migrants were 75\% of its population in 2015 [6].
+
+\newpage
+\section*{Visualization 3 -- Technical page: PCA and Tableau}
+
+\subsection*{1. Data and method}
+We used \texttt{population\_both} and calculated the share of 11 age groups. Principal Component Analysis (PCA, Lab 3)
+replaces the 11 variables with new axes that keep as much variance as possible. We standardized the variables, because each age group must have the same importance.
+\begin{itemize}
+\item \textbf{Step 1:} we calculated the axes with the 161 countries in 2019.
+\item \textbf{Step 2:} we put the other years on \emph{the same axes}, with the averages and standard deviations of 2019. A new PCA for each year would change the
+meaning of the axes, so the positions could not be compared.
+\item \textbf{Step 3:} Tableau draws the countries. The path field is the year.
+\item \textbf{Rejected method:} t-SNE (Lab 3). Its axes have no meaning, the distances between groups may mean nothing, and it cannot add new points to an old map.
+\end{itemize}
+
+\subsection*{2. Explained variance and loadings}
+PC1 and PC2 keep 76.4\% and 16.4\% of the variance, 92.9\% together before rounding. The third axis adds only 2.9\%, so two axes are enough.
+\begin{center}
+\begin{tabular}{@{}l *{11}{r}@{}}
+\toprule
+Age & 0--4 & 5--9 & 10--14 & 15--19 & 20--29 & 30--39 & 40--49 & 50--59 & 60--69 & 70--79 & 80+ \\
+\midrule
+PC1 & 0.33 & 0.33 & 0.33 & 0.32 & 0.25 & $-$0.08 & $-$0.29 & $-$0.33 & $-$0.33 & $-$0.31 & $-$0.31 \\
+PC2 & $-$0.14 & $-$0.14 & $-$0.16 & $-$0.15 & 0.40 & 0.71 & 0.28 & $-$0.03 & $-$0.17 & $-$0.26 & $-$0.27 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{PC1 = young or old:} high values mean many people under 30, and low values mean many people over 40. \textbf{PC2 = many adults aged 20 to 49}, mainly 30 to 39.
+This can explain the curve in the figure: when births fall, the last large groups of children become adults, so a country goes up. Later, these adults become old, and it goes down.
+
+\subsection*{3. Positions on PC1}
+\begin{center}
+\begin{tabular}{@{}l r r r r r l@{}}
+\toprule
+Country & 1950 & 1970 & 1990 & 2005 & 2021 & Youngest year \\
+\midrule
+France & $-$1.3 & $-$1.0 & $-$1.7 & $-$2.9 & $-$3.6 & 1975 \\
+Japan & 2.1 & 0.2 & $-$2.2 & $-$4.1 & $-$5.6 & 1950 \\
+Niger & 4.5 & 4.3 & 4.0 & 3.9 & 4.2 & 1950 \\
+Qatar & 3.0 & 2.5 & 1.5 & 0.1 & $-$1.7 & 1976 \\
+South Korea & 2.9 & 3.1 & 1.4 & $-$1.5 & $-$4.3 & 1962 \\
+Vietnam & 1.6 & 2.5 & 2.7 & 1.1 & $-$1.1 & 1978 \\
+\bottomrule
+\end{tabular}
+\end{center}
+On this axis, Vietnam was youngest in 1978, but its median age was lowest in 1969 (visualization 2). The two measures do not use the same information: PC1 uses all 11 groups.
+
+\subsection*{4. Design choices}
+\begin{itemize}
+\item \textbf{Why lines on a scatter plot:} position shows the age structure, and the line shows the order of the years. Labels mark the end of each path.
+\item \textbf{Color:} one color for each selected country, and grey for the others, which are only the background (Lab 4).
+\item \textbf{Rejected alternative:} one map for each year. The reader would have to search for the same country in each map.
+\end{itemize}
+
+\subsection*{5. Limitations}
+\begin{itemize}
+\item We chose the six countries, so they show different paths but do not represent the world. The result for all countries is the number 127 of 161.
+\item The shares add up to 100\%. If one share is high, the others must be lower, so a part of the opposition on PC1 is automatic.
+\end{itemize}
+
+\newpage
+\section*{Visualization 4 -- Information page: changes of demographic profile}
+
+\textbf{Question:} which countries changed their demographic profile between 1990 and 2019, and in which direction?
+This matters because one year shows only different groups. Two years show if countries really move from one group to the next.
+
+\fig{0.95}{vis4b_changes_map}
+
+\textbf{Data.} K-means made three clusters of 161 countries with four indicators of 2019. The map compares the cluster of each country in 2019 with its cluster in
+1990. Dark colors show a change. Kosovo is in the data (it moved from 2 to 1), but Tableau did not find it on the map.
+
+\subsection*{Results}
+\begin{itemize}
+\item \textbf{61 countries moved, all in the same direction.} 41 went from cluster 2 (young) to cluster 1 (in between), 16 from 1 to 3 (older), and 4 directly from 2 to 3: Albania,
+Armenia, China and Georgia. Vietnam moved from 2 to 1.
+\item \textbf{Cluster 2 is now mainly African.} It had 97 countries in 1990 and 52 in 2019. Of these 52, 43 are in Africa.
+\item \textbf{Exceptions in Africa.} Only 7 of the 50 African countries moved: the five countries of North Africa, South Africa and Mauritius.
+\end{itemize}
+
+\subsection*{Interpretation}
+\textbf{The data proves} that the general direction is from young to old. This is not a surprise: from 1990 to 2019, birth rates fell in all 161 countries, infant deaths fell in 160, and the share aged 65+ rose in 134. The useful result is \emph{which} countries crossed a limit.
+This agrees with the demographic transition, in which death rates fall first and birth rates fall later [2]. \textbf{It does not prove that every country must
+move.} The 52 countries of cluster 2 could stay there for a long time. The slower fall of fertility in sub-Saharan Africa is known from another study [3], but our data cannot explain it.
+
+\subsection*{The three clusters of 2019}
+\fig{0.62}{vis4_kmeans_clusters}
+The points form a continuous curve, and K-means cuts it into three parts. Two of the four indicators are shown.
+
+\newpage
+\section*{Visualization 4 -- Technical page: K-means in Tableau}
+
+\subsection*{1. Data and method}
+Four variables: \textbf{birth rate} and \textbf{death rate} (per 1,000 people), \textbf{infant deaths} (deaths under age 1 per 1,000 births) and \textbf{share aged 65+} (\%).
+
+K-means (GALACTIC slides, p. 7) puts each country in the group with the nearest center and moves the centers until nothing changes. We chose it because the variables are
+numbers. Tableau made the clusters of 2019 (second figure of the information page) and scaled the variables, so each one has a similar importance.
+
+\textbf{Other years:} we kept the centers and the scale of 2019 and put each country in the cluster of the nearest center. A new K-means for each year
+would move the centers, so ``cluster 2'' would not mean the same thing.
+
+\subsection*{2. Choice of $k$}
+The slides do not give a rule for $k$, so we used three common ones. The \textbf{elbow} is the point after which the distance inside the groups falls
+slowly. The \textbf{silhouette} (from $-1$ to 1) compares the distance to the country's own group with the distance to the nearest other group [10].
+\textbf{Stability} counts how many of 50 random starts give the same clusters. We calculated them in Python with the same scaling.
+\begin{center}
+\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+$k$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+Sum of squares inside the groups & 36.88 & 16.41 & \textbf{8.54} & 6.45 & 5.12 & 4.49 \\
+Average silhouette & -- & 0.47 & \textbf{0.48} & 0.44 & 0.37 & 0.38 \\
+Same clusters (of 50 starts) & -- & 40 & \textbf{50} & 4 & 0 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All three rules support $k = 3$, but the silhouettes of $k = 2$ and $k = 3$ are almost equal. Stability makes the difference. Tableau also
+chose 3 automatically, and Python gives the same cluster as Tableau for all 161 countries.
+
+\subsection*{3. Profile of each cluster: average (lowest to highest)}
+\begin{center}
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Cluster & Countries & Birth rate & Death rate & Infant deaths & Aged 65+ (\%) \\
+\midrule
+1: in between & 57 & 17.9 (6.9--29.5) & 5.6 (1.0--8.9) & 14.3 (1.9--35.8) & 6.5 (1.2--12.2) \\
+2: young, high birth rate & 52 & 32.9 (22.7--45.9) & 7.9 (4.8--13.0) & 46.7 (26.1--76.6) & 3.1 (1.6--5.4) \\
+3: older, low birth rate & 52 & 9.8 (5.9--13.5) & 10.1 (6.0--16.3) & 4.4 (1.3--13.6) & 17.9 (11.3--29.2) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{4. Number of countries in each cluster}
+\begin{center}
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+& 1950 & 1970 & 1990 & 2005 & 2019 \\
+\midrule
+Cluster 2: young, high birth rate & 150 & 123 & 97 & 63 & 52 \\
+Cluster 1: in between & 9 & 26 & 32 & 57 & 57 \\
+Cluster 3: older, low birth rate & 2 & 12 & 32 & 41 & 52 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{5. Design choices and limitations}
+\begin{itemize}
+\item \textbf{Why a map:} it shows that neighbors often move together. The hue gives the new cluster, except pink for the rare move from 2 to 3.
+\item \textbf{Rejected alternative:} two maps, for 1990 and 2019. The reader would have to find 61 differences.
+\item \textbf{Two years hide short changes.} In all years from 1950 to 2019, 18 countries had at least one small step back, for example France and the United States.
+\item \textbf{``None moved back'' depends on the scaling.} With distances in z-scores, 60 countries move forward and one, Ireland, moves back.
+\item \textbf{The limits are not sharp.} Eight countries are close to two clusters (silhouette below 0.1), for example Singapore, China and Chile. With z-scores, the clusters are similar but
+not the same (adjusted Rand index 0.84, where 1 means the same groups).
+\end{itemize}
+
+\newpage
+\section*{Visualization 5 -- Information page: border network of Africa}
+
+\textbf{Question:} do African neighbors have similar birth rates, and is this link stronger today than in 1950?
+This matters because Africa has the highest birth rate of all regions (visualization 1), but one average hides large differences.
+
+\fig{0.9}{vis5c_network_over_time}
+
+\textbf{Data.} A shows 48 African countries (circles) and their 105 land borders (lines) in 2019. B shows the assortativity for each year: 0 means no link between
+neighbors, 1 means a perfect link. The grey area is what we get by chance. Madagascar and Mauritius have no land border, so they are not included.
+
+\subsection*{Results}
+\begin{itemize}
+\item \textbf{Neighbors are linked in every year after 1950.} In 2019, the assortativity is 0.24. In 95\% of the random shuffles, it is between $-0.19$ and 0.16.
+\item \textbf{We cannot say that the link is stronger today than in 1950.} It was 0.14 in 1950 and 0.25 in 2021, but 40\% of random placements of the countries give a change as large. It was highest in 2003 (0.37).
+\item \textbf{A stronger link does not mean a smaller difference.} The average difference between neighbors was 3.6 births per 1,000 people in 1970, but 6.7 in 2003. At the same time, African countries in general
+became more different (standard deviation: 3.9 in 1970, 8.3 in 2003).
+\item \textbf{Exceptions: the borders of the Sahara, and Djibouti--Somalia.} The largest difference is between Libya (18.7) and Niger (45.9). Five of the six orange lines
+go from North Africa to the south.
+\end{itemize}
+
+\subsection*{Interpretation}
+\textbf{The data proves} that birth rates are linked with location. \textbf{The change over time is less certain, and we do not know the reason for it.} We expected
+that North Africa was the reason for the high level around 2003, because its birth rate fell first (from 48.9 in 1960 to 21.5 in 2000, against 47.4 and 41.0 in the other countries). \textbf{Our test does not
+support this:} without North Africa, the curve has almost the same maximum (0.35 in 2001). A similar economy or culture is a possible explanation, but we have no data to test it.
+
+\newpage
+\section*{Visualization 5 -- Technical page: network graph}
+
+\subsection*{1. Data and method}
+\begin{itemize}
+\item \textbf{Birth rate:} births $\div$ population $\times$ 1,000 in 2019, for countries with at least 1 million people.
+\item \textbf{Borders:} the course dataset has none, so we used the list of neighbors of GeoNames [7]. We changed three country names to match the
+two sources. We added the border between Botswana and Zambia, which is missing in GeoNames, because a bridge connects them at Kazungula [8].
+\item \textbf{Graph} (NetworkGraphs slides, p. 34--35): each country is a node and each border is an edge. The graph is undirected, because a border is
+the same in both directions. It has 48 nodes and 105 edges, and there is a path between any two countries.
+\end{itemize}
+
+\subsection*{2. Test against chance}
+\textbf{Assortativity} is not in the slides. It is the correlation between the values at the two ends of each edge [9]. To know what is normal by
+chance, we kept the borders and mixed the birth rates between the countries. We did this 5,000 times for 2019 (table) and 1,000 times for each year (figure).
+\begin{center}
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+& Real value & Random average & \multicolumn{2}{r}{Shuffles with a result as strong} \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{48 countries, 105 borders}} \\
+Assortativity & 0.24 & $-$0.02 & & 0.6\% \\
+Average difference between neighbors & 6.6 & 7.9 & & 1.2\% \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Without the 5 countries of North Africa: 43 countries, 93 borders}} \\
+Assortativity & 0.25 & $-$0.03 & & 0.5\% \\
+Average difference between neighbors & 5.8 & 6.6 & & 5.2\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+North Africa is very different, so we also tested the network without it. The assortativity stays the same, but the result for the average difference
+becomes weaker (5.2\%). The link with location is real, but modest.
+\begin{center}
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Change over time & 1950 & 1970 & 1990 & 2003 & 2019 \\
+\midrule
+Assortativity, 48 countries & 0.14 & 0.23 & 0.31 & 0.37 & 0.24 \\
+Assortativity without North Africa & 0.13 & 0.26 & 0.28 & 0.35 & 0.25 \\
+Average difference between neighbors & 4.5 & 3.6 & 5.9 & 6.7 & 6.6 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Is the change larger than by chance?} We gave each country a random place in the network, with its whole history, 5,000 times. We then counted the changes that were as large as the real one.
+\begin{center}
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+& 1950--2021 & 1976--2003 & 2003--2021 \\
+\midrule
+Change of the assortativity & 0.11 & 0.16 & $-$0.12 \\
+Random changes as large & 40\% & 8\% & 3\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the fall after 2003 is rare by chance. But we chose 1976 and 2003 after we saw the curve, so the last two results are weak evidence.
+
+\subsection*{3. Design choices}
+\begin{itemize}
+\item \textbf{Why a network:} the question is about pairs of countries, and the lines show these pairs directly.
+\item \textbf{Layout:} Kamada--Kawai (not in the slides) puts countries close together when the path between them is short. We turned the result so that
+North Africa is near the top.
+\item \textbf{Rejected alternative:} real map positions. They are more familiar, but the small countries of West Africa would be too close to
+read.
+\item \textbf{Color:} a sequential scale for the birth rate (Lab 1), and orange only for the six largest differences (Lab 4).
+\end{itemize}
+
+\subsection*{4. Limitations}
+\begin{itemize}
+\item All borders have the same importance. The short border between Botswana and Zambia counts as much as a very long one.
+\item We used the borders of today for all years. For example, Eritrea and South Sudan were not independent in 1950.
+\item Countries with many borders, such as DR Congo, count more in the result than countries with one border, such as Lesotho.
+\end{itemize}
+
+\newpage
+\section*{Visualization 6 -- Information page: groups of similar neighbors in Africa}
+
+\textbf{Question:} can we divide Africa into groups of neighbors with similar birth rates, and did these groups change?
+This matters because visualization 5 found a link with location, but it did not say where the similar groups are.
+
+\fig{0.98}{vis6b_three_maps}
+
+\textbf{Data.} The maps use the 48 countries and the borders of visualization 5, with the birth rates of 1960, 1990 and 2019. Countries with the same color are in the
+same community. Each group of 1960 and 1990 has the color of the most similar group of 2019.
+
+\subsection*{Results}
+\begin{itemize}
+\item \textbf{North Africa became a separate group.} In 1960, Algeria, Libya, Morocco and Tunisia were with Mali, Niger and other countries to the south (average: 50.4 births per 1,000
+people), and Egypt was with Sudan. In 1990, the five countries were alone, with an average of 29.8. The other averages were between 40.8 and 47.2.
+\item \textbf{This result does not depend on chance.} We ran the method 50 times for each year. North Africa was alone in 50 of 50 runs in 1990 and in 2019, but in 0 of 50 in 1960.
+\item \textbf{The distance is still large.} In 2019, the average of North Africa is 20.2, and the others are between 31.3 and 38.3.
+\item \textbf{Exception: the other groups are not stable in time.} For example, Kenya was with DR Congo in 1960 and 1990, but with Ethiopia in 2019. The group around South Africa
+is more stable: the 7 countries that it had in 1960 are still together in 2019.
+\end{itemize}
+
+\subsection*{Interpretation}
+\textbf{The data proves} that the clear border between North Africa and the south is not old: in 1960, birth rates were high on both sides. \textbf{It does not prove that the other
+groups are natural regions.} They are one good way to divide the network. In 2019, the groups explain 50\% of the differences in birth rate, but only 22\% without North
+Africa. A possible explanation is that fertility fell faster in North Africa [3].
+
+\newpage
+\section*{Visualization 6 -- Technical page: Louvain and Tableau}
+
+\subsection*{1. Data and method}
+We used the network of visualization 5 and gave each border a weight. For two neighbors with birth rates $b_i$ and $b_j$:
+\[ w(i,j) = \frac{1}{1 + |b_i - b_j|} \]
+This formula is our choice. The weight is 1 for equal rates and goes down to 0 when the difference grows. The ``1 +'' avoids a division by zero.
+
+Louvain (NetworkGraphs slides, p. 54--73) moves nodes between groups to increase the \textbf{modularity}, which is high when links are strong inside the groups and
+weak between them. We chose it because it is made for networks and finds the number of groups itself. Then we added the community to the data and
+colored it in Tableau, as in the SemanticClustering slides (p. 5--6). Tableau finds each country with its ISO code.
+
+\subsection*{2. Do the weights matter, and is the result stable?}
+We ran Louvain 50 times with different random seeds, and kept the most frequent result. For 2019, we did it with and without the weights. The \textbf{variance explained} is the part of the differences in
+birth rate that is between the groups and not inside them.
+\begin{center}
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+& Groups & Modularity & Same result & Variance explained \\
+\midrule
+2019, with weights & 6 & 0.64 & 44 of 50 & 50\% (all seeds: 48--61\%) \\
+2019, borders only & 5 & 0.57 & 8 of 50 & 9\% (all seeds: 3--48\%) \\
+\midrule
+1960, with weights & 7 & 0.65 & 27 of 50 & 49\% \\
+1990, with weights & 6 & 0.65 & 50 of 50 & 52\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+The weights make the result more stable and the groups more similar inside. The second point is partly expected, because the weights use the birth
+rate. The modularity values come from different weights, so we do not compare them directly. For 1960, another division has a slightly higher modularity (0.656 against 0.654), so the map of 1960 is one of several possible results. North Africa is not alone in any of the 50 runs.
+
+The \textbf{adjusted Rand index} measures if two divisions are the same (1) or similar only by chance (0). Compared with 2019, it is 0.38 for 1960 and 0.51 for 1990.
+
+\subsection*{3. The six communities of 2019}
+\begin{center}
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+Community & Countries & Average & Lowest to highest \\
+\midrule
+1: Algeria, Egypt, Libya, Morocco, Tunisia & 5 & 20.2 & 17.2--23.6 \\
+2: from Uganda to South Africa & 13 & 31.3 & 21.3--37.6 \\
+3: Djibouti, Eritrea, Ethiopia, Kenya, Somalia, South Sudan, Sudan & 7 & 31.7 & 22.7--44.5 \\
+4: from Mauritania to Cote d'Ivoire & 8 & 33.6 & 32.1--35.4 \\
+5: from Cameroon to Angola & 7 & 36.1 & 28.3--42.7 \\
+6: from Mali and Ghana to Chad & 8 & 38.3 & 28.6--45.9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{4. Design choices}
+\begin{itemize}
+\item \textbf{Why a map:} the communities are made of neighbors, and a map shows this at once.
+\item \textbf{Three maps with the same scale:} small multiples make a comparison easy (Lab 2). Separate colors show categories (Lab 1).
+\item \textbf{Rejected alternative:} color on the network of visualization 5. It shows the links, but the regions are harder to recognize.
+\end{itemize}
+
+\subsection*{5. Limitations}
+\begin{itemize}
+\item Countries that are similar but far apart cannot be together. South Africa (21.3) is close to the values of community 1, but it has no path of
+borders to it inside a group.
+\item Another weight formula could give other groups. We tested only this one.
+\end{itemize}
+
+\newpage
+\section*{Visualization 7 -- Information page: stages in Southeast Asia}
+
+\textbf{Question:} did Southeast Asian countries pass through the same stages, and how many years apart?
+This matters because Vietnam is often compared with its neighbors, but in one year they can be at different stages.
+
+\fig{0.93}{vis7c_stages}
+
+\textbf{Data.} We used 10 countries in 1960, 1980, 2000 and 2019: 40 ``country-years'', such as Vietnam 1980. A shows the groups found by GALACTIC with their value ranges. We call the four
+groups with a colored border \emph{stages}: together, they contain each country-year exactly once. B shows the stage of each country. The last row uses all years: it is the year from which the birth rate always stays at 25.6 or lower, the highest value of stage 3.
+
+\subsection*{Results}
+\begin{itemize}
+\item \textbf{All 10 countries started in stage 1} in 1960, with 41.3--48.6 births.
+\item \textbf{The first and the last arrival in stage 3 are about 50 years apart.} Singapore arrived in 1968 and East Timor in 2019. Vietnam was the fourth, in 1993.
+\item \textbf{Five countries were in stage 4 in 2019:} Indonesia, Malaysia, Singapore, Thailand and Vietnam. They have 6.6--13.2\% of people aged 65+.
+\item \textbf{Exception: Cambodia went back.} Its birth rate fell to 23.1 in 1977, a stage 3 level, then rose to 48.6 in 1980. It came back to this level only in 2004. The four years of the figure hide this change.
+\end{itemize}
+
+\subsection*{Interpretation}
+\textbf{The data proves} that the 10 countries went in the same general direction, but not always in a regular way. \textbf{The same stage does not
+mean the same life conditions:} in stage 3, infant deaths go from 3.0 (Singapore 2000) to 65.9 (Myanmar 2000). For Cambodia, war and
+political crisis in the 1970s are a possible explanation that we did not test.
+
+\newpage
+\section*{Visualization 7 -- Technical page: clustering with GALACTIC and entropy}
+
+\subsection*{1. Data and method}
+We used three indicators, rounded to one decimal: birth rate, infant deaths and share aged 65+. We did not use the
+death rate, because an old population has more deaths even when its health is good.
+
+GALACTIC finds \textbf{concepts}: a group \emph{and} the pattern that it shares (GALACTIC slides, p. 32--40). We chose it because K-means gives only a
+group number, while a concept explains itself with value ranges.
+\begin{center}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+Parameter & Our choice & Reason \\
+\midrule
+Description & numerical: lowest and highest value & the three indicators are numbers \\
+Basic strategy & quantile, all possible cuts & no limit chosen by us \\
+Selective strategy & only the best cut, measured by entropy & fewer groups, and each cut has a reason \\
+Class for the entropy & the year & a good cut separates early and recent years \\
+Recursion & each new group is cut again & it gives large groups, then small groups \\
+Support & at least 5 country-years & one eighth of the data \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Entropy} (slides, p. 40 and Iris example, p. 50--56) measures how mixed a group is. It is 0 if all members are from the same year. GALACTIC tests each cut and keeps the one that reduces the
+entropy most. The year is \emph{not} in the descriptions, so it never appears in a pattern. The result has 12 concepts.
+
+\subsection*{2. How the stages were chosen}
+The groups of GALACTIC are inside each other, so we needed a rule to read them. We started with all 40 country-years. We cut a group when two of its concepts had no common member and contained
+the whole group together. We stopped when this was not possible. This gives 12 + 11 + 12 + 5 = 40.
+\begin{center}
+\begin{tabular}{@{}l r l l l l@{}}
+\toprule
+Stage & Members & Births & Infant deaths & Aged 65+ (\%) & Years \\
+\midrule
+1 & 12 & 41.3--48.6 & 36.6--243.0 & 1.6--4.9 & 1960: 10, 1980: 2 \\
+2 & 11 & 26.7--39.4 & 24.9--202.1 & 2.2--5.5 & 1980: 7, 2000: 4 \\
+3 & 12 & 13.4--25.6 & 3.0--65.9 & 4.1--6.3 & 1980: 1, 2000: 6, 2019: 5 \\
+4 & 5 & 6.9--16.9 & 1.9--19.8 & 6.6--13.2 & 2019: 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The birth rate separates stages 1, 2 and 3 without overlap. Stages 3 and 4 overlap for births (13.4--16.9), but the share aged 65+ separates them. Infant deaths overlap in all stages.
+
+\textbf{Check:} we repeated the analysis with only the 9 deciles as possible cuts. Some small groups changed, but the four stages were exactly the same.
+
+\textbf{Year of arrival:} the groups use only four years, so we then used the birth rate of every year from 1950 to 2021. The limit between stages 2 and 3 is between 25.6 and 26.7. With 26.7, each
+country arrives 0 to 3 years earlier, and the distance between Singapore (1967) and East Timor (2017) is still 50 years.
+
+\subsection*{3. Design choices}
+\begin{itemize}
+\item \textbf{Why two parts:} the diagram gives the patterns, and the grid answers the question ``who and when''. The same colors link them.
+\item \textbf{Rejected alternative:} the names of all members in the boxes. We tried it, but the text was too small to read.
+\end{itemize}
+
+\subsection*{4. Limitations}
+\begin{itemize}
+\item The entropy uses the year, so GALACTIC looks for groups that are different in time. The order of the \emph{countries} is a result, but the general order of the years is partly expected.
+\item GALACTIC used only four years. The arrival in stage 3 uses all years, but only the birth rate. We did not do the same for the other stages.
+\end{itemize}
+
+\newpage
+\section*{Visualization 8 -- Information page: simple rules for the clusters}
+
+\textbf{Question:} can a few simple rules find the K-means cluster of a country, and which countries break the rules?
+This matters because K-means gives a cluster number, but no rule that a reader can use.
+
+\fig{1}{vis8b_rules}
+
+\textbf{Data.} All 161 countries in 2019. In A, each box is a group found by GALACTIC with its value ranges, and the bar shows how many countries of each cluster are inside.
+B shows the two cuts on the countries.
+
+\subsection*{Results}
+\begin{itemize}
+\item \textbf{Rule 1:} if people aged 65+ are at least 13.2\% of the population, the country is in cluster 3. This is true for all 48 countries of this group.
+\item \textbf{Rule 2:} for the others, if infant deaths are at least 26.1 per 1,000 births, the country is in cluster 2 (52 of 57). If not, it is in cluster 1 (52 of 56).
+\item \textbf{Together, the two rules are correct for 152 of 161 countries (94\%).}
+\item \textbf{Nine exceptions.} Bolivia, the Dominican Republic, India, Myanmar and South Africa have many infant deaths, but they are in cluster 1. Armenia, China, Mauritius and Moldova are
+in cluster 3 with only 11.3 to 13.0\% of people aged 65+.
+\end{itemize}
+
+\subsection*{Interpretation}
+\textbf{The data proves} that two indicators are enough to find most clusters, but these two are not the only choice (see the technical page). The exceptions are not errors: they are countries between two profiles. For example, Myanmar has
+the birth rate of cluster 1 (17.7) but infant deaths that are normal in cluster 2 (35.8). \textbf{This is not an independent validation of K-means.} K-means used the same indicators, and we gave the clusters to GALACTIC to measure the entropy.
+The rules explain the clusters, but they cannot prove that three groups are the correct number.
+
+\newpage
+\section*{Visualization 8 -- Technical page: clustering with GALACTIC and entropy}
+
+\subsection*{1. Data and method}
+We used the clusters of Tableau and three indicators of 2019, rounded to one decimal. We followed the Iris example (GALACTIC slides, p. 50--56): the flowers have numerical values and a class, and the entropy of the
+class chooses the cuts. Here, the class is the cluster.
+\begin{center}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+Parameter & Our choice & Reason \\
+\midrule
+Description & numerical, for the 3 indicators & the cluster is not in the patterns \\
+Basic strategy & quantile with 10 parts & 9 possible cuts for each indicator; all cuts are slow \\
+Selective strategy & only the best cut (entropy) & we want few and simple rules \\
+Complement strategy & also keep the other side of the cut & it gives a group for each side \\
+Recursion and support & at least 40 countries & a little less than one cluster (52) \\
+\bottomrule
+\end{tabular}
+\end{center}
+The complement strategy is in the GALACTIC library, but not in the slides. The result has 7 concepts.
+
+\subsection*{2. Do the rules work in other years?}
+We used the same two rules, with the same limits, in earlier years, and compared them with the nearest 2019 center (visualization 4).
+\begin{center}
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+& 1970 & 1990 & 2005 & 2019 \\
+\midrule
+Correct countries (of 161) & 143 & 139 & 141 & 152 \\
+Percentage & 89\% & 86\% & 88\% & 94\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+The rules are less good in the past. The most common error in 1990 is a country of cluster 3 with fewer than 13.2\% of older people (15 of 22 errors).
+
+\subsection*{3. Why one indicator is not enough}
+\begin{center}
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+Indicator & Clusters 1 and 2 & Clusters 1 and 3 & Clusters 2 and 3 \\
+\midrule
+Birth rate & 22.7--29.5 (25 countries) & 6.9--13.5 (60 countries) & no overlap \\
+Infant deaths & 26.1--35.8 (19 countries) & 1.9--13.6 (78 countries) & no overlap \\
+Share aged 65+ (\%) & 1.6--5.4 (71 countries) & 11.3--12.2 (7 countries) & no overlap \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table gives the shared range and the number of countries inside it. Clusters 2 and 3 never overlap. Cluster 1 overlaps with both, so it needs two rules.
+
+\subsection*{4. Are these the best two rules?}
+No. GALACTIC tested only the deciles, and one cut after the other. We also tested all pairs of values in Python.
+\begin{center}
+\begin{tabular}{@{}l l r@{}}
+\toprule
+Rules & Cuts & Correct countries \\
+\midrule
+GALACTIC: aged 65+ and infant deaths & 13.2 and 26.1 & 152 of 161 \\
+Best pair: aged 65+ and infant deaths & 13.0 and 28.7 & 156 of 161 \\
+Best pair: aged 65+ and birth rate & 13.0 and 24.9 & 151 of 161 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The birth rate is almost as good as infant deaths, so infant deaths are useful but not essential.
+
+\subsection*{5. Design choices}
+\begin{itemize}
+\item \textbf{Why two parts:} the diagram gives the exact patterns, and the scatter plot shows how close the exceptions are to the cuts.
+\item \textbf{Color:} the clusters keep the colors of the K-means figure (page 8).
+\item \textbf{Rejected alternative:} our first version used only the 4 largest countries of each cluster. It was easy to read, but the clusters looked too well separated.
+\end{itemize}
+
+\subsection*{6. Limitations}
+\begin{itemize}
+\item The cuts are deciles of 2019, so 13.2 and 26.1 are not natural limits.
+\item The rules were made and tested on the same countries in 2019. The other years are a better test, but they contain the same countries.
+\end{itemize}
+
+\newpage
+\section*{Conclusion}
+
+\textbf{Do countries follow the same path from young to old, and at what speed?} The direction is mostly the same, but the speed is very different.
+\begin{itemize}
+\item \textbf{The direction is general.} Birth rates fell in all regions (1). 127 of 161 countries had an older age structure in 2021 than in 1950 (3). From 1990 to 2019, 61 countries
+moved to an older profile and none moved back with our method (4).
+\item \textbf{The path is not a straight line.} Vietnam became younger until the 1960s before it became older (2). Cambodia went back from a stage 3 level to a stage 1 level between 1977 and 1980 (7).
+\item \textbf{The speed is very different.} Africa stayed far above the other regions (1), and 43 of the 52 countries that are still in the young cluster are African (4). In Southeast Asia, the first and
+the last arrival in stage 3 are about 50 years apart (7).
+\item \textbf{Location matters.} African neighbors have linked birth rates, but we cannot say that this link is stronger today than in 1950 (5). North Africa was not a separate group in 1960, but it was in 1990 (6).
+\item \textbf{The stages are simple, but their limits are not sharp.} Two rules find the cluster of 94\% of the countries (8). The exceptions, such as China and Myanmar, are between two stages. Qatar shows
+that a country can also leave the common path (3).
+\end{itemize}
+\textbf{Main limits.} The values are estimates, and older years are probably less precise. We used the axes, centers and rules of 2019 for the past, so we measure
+how countries came closer to the situation of 2019. Our indicators are linked with each other, so agreement between methods is not an independent proof. The dataset has no
+information on income, education or migration, so it cannot test the reasons that we suggest.
+
+\textbf{Next step.} We could use the same rules on the population projections of the United Nations, to see when the 52 young countries may change cluster.
+
+\section*{Sources}
+\small
+\begin{enumerate}[label={[\arabic*]}]
+\item H. Ritchie, E. Mathieu, L. Rod\'es-Guirao, M. Gerber, \emph{Five key findings from the 2022 UN Population Prospects}, Our World in Data, 2022.
+\texttt{ourworldindata.org/world-population-update-2022}. Original data: United Nations, \emph{World Population Prospects}.
+\item M. Roser, \emph{Demographic transition: Why is rapid population growth a temporary phenomenon?}, Our World in Data, 2023.
+\texttt{ourworldindata.org/demographic-transition}
+\item D. Shapiro, A. Hinde, \emph{On the pace of fertility decline in sub-Saharan Africa}, Demographic Research, vol. 37, article 40, p. 1327--1338, 2017.
+(Abstract read.) \texttt{www.demographic-research.org/volumes/vol37/40}
+\item V. Smil, \emph{China's great famine: 40 years later}, BMJ, vol. 319, p. 1619--1621, 1999. \newline \texttt{pmc.ncbi.nlm.nih.gov/articles/PMC1127087}
+\item UNFPA Viet Nam, \emph{Sex imbalances at birth in Vietnam: trends and variations}, factsheet of the 2019 Population and Housing Census. \texttt{vietnam.unfpa.org}
+\item Pew Research Center, \emph{Economic growth attracts migrants to Persian Gulf}, 2016. \texttt{www.pewresearch.org}
+\item GeoNames, \emph{Countries, Subdivisions and Time Zones}, on DataHub (CC BY 4.0). \texttt{datahub.io/core/geonames-countries}.
+Downloaded on 28 December 2026.
+\item SADC, \emph{US\$259m Kazungula Bridge and One Stop Border Post Commissioned, Paving way for Enhanced SADC Integration and Development}, 2021. \texttt{www.sadc.int}
+\item NetworkX, \emph{numeric\_assortativity\_coefficient}, documentation of version 3.7. \texttt{networkx.org}
+\item scikit-learn, \emph{silhouette\_score}, documentation of version 1.10. \texttt{scikit-learn.org}
+\end{enumerate}
+Course material: Labs 1 to 4 (Bases) and the slides NetworkGraphs, SemanticClustering and GALACTIC (Advanced). Page numbers are PDF pages.
+Map background in visualizations 4 and 6: Mapbox and OpenStreetMap.
+
+\end{document}
